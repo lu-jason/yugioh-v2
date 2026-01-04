@@ -3,15 +3,16 @@ import { Aggregations, TCGPlayer } from "../../models/TCGPlayer";
 import { AppDispatch } from "../store";
 import { ActionCreatorWithPayload } from "@reduxjs/toolkit";
 
-// const searchURL = "https://mp-search-api.tcgplayer.com/v1/search/request?q=";
-const searchURL = "http://localhost:8010/proxy/v1/search/request?q=";
+const searchURL = "https://mp-search-api.tcgplayer.com/v1/search/request?q=";
+// const searchURL =
+// "https://cloudflare-cors-anywhere.jayce-lu-97.workers.dev/?https://mp-search-api.tcgplayer.com/v1/search/request?q=";
+// const searchURL = "http://localhost:8010/proxy/v1/search/request?q=";
 export const imageURLSmall =
   "https://product-images.tcgplayer.com/fit-in/50x50/";
 export const imageURLFull =
   "https://product-images.tcgplayer.com/fit-in/420x420/";
 export const imageURLCard =
   "https://product-images.tcgplayer.com/fit-in/200x279/";
-const corsProxy = "https://api.allorigins.win/raw?url=";
 const emptyBody = {
   algorithm: "sales_exp_fields_experiment",
   from: 0,

@@ -1,0 +1,15 @@
+Name,Rarity,Qty,Card Type,Set,Location,Notes,Tag 1,Tag 2,"Price
+
+=INDEX(IMPORTXML(CONCATENATE(""https://www.trollandtoad.com/category.php?selected-cat=0&search-words="",""+"",A9,""+"",B9,""+"",E9), ""/html/body/main/div/div/div/div[2]/div[2]/div[2]/div/div/div/div/div[3]/div/div[2]/div[4]""),1,1)",URL,"Set, Rarity, Card Type, Name",,
+"to do: tags for staples, chaos hunter, Ellen cards, Andrew cards",0,11710,0,0,0,8 N/A,,,Errors: 0,,,,
+Field Center Token: Allied Code Talker,-,2,Token,-,"Trade Binder, Binder 2",ALIN Sneak Peek,,,,,,,
+Field Center Token: Blackwing Assault Dragon,-,1,Token,-,?,DABL,,,,https://www.trollandtoad.com/category.php?selected-cat=0&search-words=+Field Center Token: Blackwing Assault Dragon+-+-,,,
+Field Center Token: Borrelcode Dragon,-,1,Token,-,Binder 2,BODE,,,,https://www.trollandtoad.com/category.php?selected-cat=0&search-words=+Field Center Token: Borrelcode Dragon+-+-,,,
+Field Center Token: Elemental HERO Shining Neos Wingman,-,1,Token,-,Binder 2,POTE,,,,https://www.trollandtoad.com/category.php?selected-cat=0&search-words=+Field Center Token: Elemental HERO Shining Neos Wingman+-+-,,,
+Field Center Token: Evil HERO Neos Lord,-,1,Token,-,Binder 2,SUDA Sneak Peek,,,,,,,
+Field Center Token: Firewall Dragon Singularity,-,1,Token,-,Binder 2,CYAC,,,,https://www.trollandtoad.com/category.php?selected-cat=0&search-words=+Field Center Token: Firewall Dragon Singularity+-+-,,,
+Field Center Token: Gandora-G the Dragon of Destruction,-,1,Token,-,Binder 2,LEDE Sneak Peek,,,,https://www.trollandtoad.com/category.php?selected-cat=0&search-words=+Field Center Token: Gandora-G the Dragon of Destruction+-+-,,,
+"Field Center Token: Minerva, the Athenian Lightsworn",-,1,Token,-,K9tron (?),State Championships Participation,,,,"https://www.trollandtoad.com/category.php?selected-cat=0&search-words=+Field Center Token: Minerva, the Athenian Lightsworn+-+-",,,
+Diabellstar the Black Witch,Emblazoned Secret,1,Monster,25LP,Trade Binder,,,,,,,,
+"Gaia Knight, the Force of Earth",Common,1,Synchro,5DS3,Edison,,,,,,,,
+X-Saber Urbellum,Common,1,Synchro,5DS3,Edison,,,,,,,,

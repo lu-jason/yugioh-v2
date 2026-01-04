@@ -8,6 +8,8 @@ export interface CardsState {
   cardName: string;
   rarity: string;
   setName: string;
+  setCode?: string; // Set code like "RA04" for "Quarter Century Stampede"
+  cardType?: string[]; // Card types (e.g., ["Effect Monster", "Normal Monster"])
   price: number;
   quantity: number;
   number: string;
@@ -40,6 +42,13 @@ export const cardsSlice = createSlice({
           state.push(payloadValue);
         } else {
           state[index].quantity += payloadValue.quantity;
+          // Update cardType and setCode if they're missing in the existing card but present in the new card
+          if (payloadValue.cardType && (!state[index].cardType || state[index].cardType.length === 0)) {
+            state[index].cardType = payloadValue.cardType;
+          }
+          if (payloadValue.setCode && !state[index].setCode) {
+            state[index].setCode = payloadValue.setCode;
+          }
         }
       });
     },
@@ -85,6 +94,37 @@ export const cardsSlice = createSlice({
         );
       }
     },
+    updateCardMetadata: (state, action: PayloadAction<{ id: number; cardType?: string[]; setCode?: string }>) => {
+      const index = state.findIndex((card: CardsState) => card.id === action.payload.id);
+      if (index !== -1) {
+        if (action.payload.cardType && (!state[index].cardType || state[index].cardType.length === 0)) {
+          state[index].cardType = action.payload.cardType;
+        }
+        if (action.payload.setCode && !state[index].setCode) {
+          state[index].setCode = action.payload.setCode;
+        }
+      }
+    },
+    updateCardsMetadata: (state, action: PayloadAction<CardsState[]>) => {
+      // Update metadata for all cards that match by id
+      action.payload.forEach((cardWithMetadata: CardsState) => {
+        const index = state.findIndex((card: CardsState) => card.id === cardWithMetadata.id);
+        if (index !== -1) {
+          // Update cardType if the new card has it and existing card doesn't, or if new card has a non-empty cardType
+          if (cardWithMetadata.cardType && cardWithMetadata.cardType.length > 0) {
+            if (!state[index].cardType || state[index].cardType.length === 0) {
+              state[index].cardType = cardWithMetadata.cardType;
+            }
+          }
+          if (cardWithMetadata.setCode && !state[index].setCode) {
+            state[index].setCode = cardWithMetadata.setCode;
+          }
+        }
+      });
+    },
+    deleteAllCards: (state) => {
+      return [];
+    },
   },
 });
 
@@ -92,9 +132,12 @@ export const {
   addCard,
   addCards,
   deleteCard,
+  deleteAllCards,
   increaseQuantity,
   decreaseQuantity,
   clearQuantity,
+  updateCardMetadata,
+  updateCardsMetadata,
 } = cardsSlice.actions;
 
 // Other code such as selectors can use the imported `RootState` type

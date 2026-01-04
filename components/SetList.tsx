@@ -40,10 +40,11 @@ export const SetList = ({ sets, onSetSelect }: SetListProps) => {
   }, [searchSet, sets]);
 
   return (
-    <View>
+    <View style={{ width: "13%" }}>
       <TextInput
         style={styles.searchText}
         placeholder="Search for a set"
+        placeholderTextColor="#888"
         onChangeText={(newText) => setSearchSet(newText)}
         defaultValue={searchSet}
       ></TextInput>
@@ -66,6 +67,7 @@ export const SetList = ({ sets, onSetSelect }: SetListProps) => {
                     backgroundColor: backgroundColor,
                     color: color,
                     textAlign: "center",
+                    textAlignVertical: "center",
                   },
                 ]}
               >
@@ -87,7 +89,7 @@ const styles = StyleSheet.create({
   },
   text: {
     color: "#fff",
-    paddingBottom: 10,
+    paddingBottom: 5,
   },
   title: {
     fontWeight: "bold",
@@ -127,7 +129,14 @@ const styles = StyleSheet.create({
   },
   searchText: {
     color: "#fff",
+    backgroundColor: "#1a1a1a",
+    borderWidth: 1,
+    borderColor: "#464C55",
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
     marginBottom: 10,
     textAlign: "center",
+    fontSize: 14,
   },
 });

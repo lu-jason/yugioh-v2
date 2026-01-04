@@ -12,6 +12,9 @@ const alertPolyfill = (
   options: AlertOptions = [],
   extra?: AlertExtra
 ) => {
+  if (typeof window === "undefined") {
+    return;
+  }
   const result = window.confirm(
     [title, description].filter(Boolean).join("\n")
   );

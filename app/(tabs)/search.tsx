@@ -136,6 +136,7 @@ export default function SearchScreen() {
       <TextInput
         style={styles.searchText}
         placeholder="Search for a card"
+        placeholderTextColor="#888"
         onChangeText={(newText) => setText(newText)}
         defaultValue={text}
         onSubmitEditing={(event) => search(event)}
@@ -161,8 +162,15 @@ const styles = StyleSheet.create({
   },
   searchText: {
     color: "#fff",
+    backgroundColor: "#1a1a1a",
+    borderWidth: 1,
+    borderColor: "#464C55",
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
     marginBottom: 10,
     textAlign: "center",
+    fontSize: 14,
   },
   text: {
     color: "#fff",
